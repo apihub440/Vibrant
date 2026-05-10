@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  
+  --color-cosmic-bg: #050505;
+  --color-cosmic-card: rgba(255, 255, 255, 0.03);
+  --color-cosmic-accent: #00d2ff;
+  --color-cosmic-primary: #3a7bd5;
+  
+  --animate-cosmic-rotate: rotate 30s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@layer base {
+  body {
+    @apply bg-cosmic-bg text-white font-sans antialiased selection:bg-cosmic-accent selection:text-black;
+  }
+}
+
+.glass {
+  @apply backdrop-blur-xl bg-black/40 border border-white/10;
+}
+
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-linear-to-br from-white via-cosmic-accent to-cosmic-primary;
+}
+
+.gradient-bg {
+  @apply bg-linear-to-br from-cosmic-accent to-cosmic-primary;
+}
+
+.cosmic-glow {
+  box-shadow: 0 0 40px -10px rgba(0, 210, 255, 0.3);
+}
